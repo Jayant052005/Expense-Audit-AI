@@ -1,0 +1,6 @@
+Starbucks Coffee Receipt
+Date: 2026-06-22
+Total: $18.50
+Tax: $1.50
+Card: 4111 2222 3333 4321
+Email: employee@enterprise.com

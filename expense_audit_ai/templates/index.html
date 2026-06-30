@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Enterprise Expense Audit AI Agent - Automating expense verification, policy checking, and fraud detection using local AI agents and Model Context Protocol.">
+    <title>Enterprise Expense Audit AI Agent</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Custom Style -->
+    <link href="/static/css/styles.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="position-fixed top-0 end-0 p-3" style="z-index: 1060; width: 350px;"></div>
+
+    <!-- 1. LOGIN & REGISTRATION SECTION -->
+    <section id="login-section" class="auth-container d-none">
+
+        <!-- Animated particle orbs -->
+        <div class="auth-particles" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span>
+        </div>
+        <!-- Cyber grid overlay -->
+        <div class="auth-grid-overlay" aria-hidden="true"></div>
+
+        <!-- Login Card -->
+        <div id="login-panel" class="glass-panel auth-card">
+            <div class="text-center mb-4">
+                <div class="brand-logo mx-auto mb-3">EA</div>
+                <h4 class="fw-bold">Enterprise Expense Audit</h4>
+                <p class="text-secondary small">Sign in to your corporate audit dashboard</p>
+            </div>
+            <form id="login-form">
+                <div class="mb-3">
+                    <label for="login-username" class="form-label">Username</label>
+                    <input type="text" id="login-username" class="form-control" placeholder="e.g. employee1" required>
+                </div>
+                <div class="mb-4">
+                    <label for="login-password" class="form-label">Password</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary-custom w-100 mb-3">Sign In</button>
+            </form>
+            <div class="text-center">
+                <span class="small text-secondary">Don't have an account? <a href="#" id="show-register-btn" class="text-info text-decoration-none fw-semibold">Register here</a></span>
+            </div>
+            <div class="mt-4 pt-3 border-top border-secondary text-center small text-secondary">
+                <p class="mb-1"><strong>Demo Accounts (Password: password123):</strong></p>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <span class="badge bg-secondary">employee1 (Employee)</span>
+                    <span class="badge bg-secondary">manager1 (Manager)</span>
+                    <span class="badge bg-secondary">auditor1 (Auditor)</span>
+                    <span class="badge bg-secondary">admin1 (Admin)</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Card -->
+        <div id="register-panel" class="glass-panel auth-card d-none">
+            <div class="text-center mb-4">
+                <div class="brand-logo mx-auto mb-3">EA</div>
+                <h4 class="fw-bold">Create Account</h4>
+                <p class="text-secondary small">Register your corporate employee profile</p>
+            </div>
+            <form id="register-form">
+                <div class="mb-3">
+                    <label for="register-username" class="form-label">Username</label>
+                    <input type="text" id="register-username" class="form-control" placeholder="e.g. janesmith" required>
+                </div>
+                <div class="mb-3">
+                    <label for="register-email" class="form-label">Work Email</label>
+                    <input type="email" id="register-email" class="form-control" placeholder="jane@enterprise.com" required>
+                </div>
+                <div class="mb-4">
+                    <label for="register-password" class="form-label">Password</label>
+                    <input type="password" id="register-password" class="form-control" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary-custom w-100 mb-3">Register Profile</button>
+            </form>
+            <div class="text-center">
+                <span class="small text-secondary">Already registered? <a href="#" id="show-login-btn" class="text-info text-decoration-none fw-semibold">Sign in here</a></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. MAIN APPLICATION APPLICATION DASHBOARD -->
+    <section id="app-section" class="app-container d-none">
+        
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="brand-section">
+                <div class="brand-logo">EA</div>
+                <div class="brand-name">Enterprise Expense<br><span style="font-size: 11px; font-weight: 500; opacity: 0.8;">Audit Agent</span></div>
+            </div>
+            
+            <ul class="nav-menu">
+                <li>
+                    <a class="nav-link active" data-view="dashboard">
+                        <i class="bi bi-grid-1x2-fill"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a class="nav-link" data-view="upload">
+                        <i class="bi bi-file-earmark-arrow-up-fill"></i> File Expense
+                    </a>
+                </li>
+                <li class="auditor-only">
+                    <a class="nav-link" data-view="audit">
+                        <i class="bi bi-shield-check-fill"></i> Audit Queue
+                    </a>
+                </li>
+                <li class="admin-only">
+                    <a class="nav-link" data-view="admin">
+                        <i class="bi bi-sliders"></i> Admin Control
+                    </a>
+                </li>
+            </ul>
+
+            <!-- Logged In User Profile -->
+            <div class="user-profile">
+                <div class="user-info">
+                    <div id="profile-avatar" class="user-avatar">EM</div>
+                    <div class="user-details">
+                        <div id="profile-username" class="user-name">Employee One</div>
+                        <div id="profile-role" class="user-role">Employee</div>
+                    </div>
+                </div>
+                <button onclick="logout()" class="btn btn-sm btn-secondary-custom w-100 text-danger mt-2 border-0"><i class="bi bi-power me-2"></i>Logout</button>
+            </div>
+        </nav>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+
+            <!-- A. DASHBOARD VIEW -->
+            <div id="dashboard-view" class="view-content">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Compliance Analytics</h1>
+                        <p class="page-subtitle">Real-time expense auditing and risk intelligence dashboard. <span class="live-dot" aria-hidden="true"></span></p>
+                    </div>
+                </div>
+
+                <!-- KPI Metric Cards Grid -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-3">
+                        <div class="glass-panel metric-card primary p-4">
+                            <div class="metric-title">Total Submissions</div>
+                            <div id="stat-total-claims" class="metric-value">0</div>
+                            <div class="metric-footer">All logged claims</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="glass-panel metric-card success p-4">
+                            <div class="metric-title">Reimbursed Amount</div>
+                            <div id="stat-total-amount" class="metric-value">$0.00</div>
+                            <div class="metric-footer">Total approved funds</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="glass-panel metric-card warning p-4">
+                            <div class="metric-title">Pending Audits</div>
+                            <div id="stat-pending-reviews" class="metric-value">0</div>
+                            <div class="metric-footer">Awaiting verification</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="glass-panel metric-card danger p-4">
+                            <div class="metric-title">Fraud Risk Alerts</div>
+                            <div id="stat-fraud-alerts" class="metric-value">0</div>
+                            <div class="metric-footer">Score >= 70 alerts</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="row g-4 mb-4">
+                    <div class="col-md-7">
+                        <div class="glass-panel p-4 h-100">
+                            <h5 class="fw-bold mb-3"><i class="bi bi-bar-chart-fill me-2"></i>Claim Status Overview</h5>
+                            <div style="height: 250px; position: relative;">
+                                <canvas id="statusChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-5">
+                        <div class="glass-panel p-4 h-100">
+                            <h5 class="fw-bold mb-3"><i class="bi bi-pie-chart-fill me-2"></i>Spending by Category</h5>
+                            <div style="height: 250px; position: relative;">
+                                <canvas id="categoryChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Submissions Table -->
+                <div class="glass-panel p-4">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-clock-history me-2"></i>Recent Expense Submissions</h5>
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Merchant / Date</th>
+                                    <th>Employee</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Risk Score</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-submissions-tbody">
+                                <!-- Populated dynamically by app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- B. UPLOAD CLAIM VIEW -->
+            <div id="upload-view" class="view-content d-none">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Submit New Expense Claim</h1>
+                        <p class="page-subtitle">Upload digital receipt images/PDFs. The multi-agent AI system will scan, verify policy compliance, and audit risks.</p>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-8">
+                        <div class="glass-panel p-4">
+                            <form id="expense-upload-form">
+                                <div class="mb-4">
+                                    <label class="form-label fw-bold">Attach Digital Receipt</label>
+                                    <div id="dropzone" class="upload-zone">
+                                        <i class="bi bi-cloud-arrow-up-fill upload-icon"></i>
+                                        <span id="file-name-display" class="fw-semibold text-secondary">Drag & Drop receipt image or PDF here</span>
+                                        <span class="text-muted small">Supported extensions: PNG, JPG, JPEG, PDF, TXT (Max 5MB)</span>
+                                        <input type="file" id="receipt-file" class="d-none" accept=".png,.jpg,.jpeg,.pdf,.txt">
+                                    </div>
+                                </div>
+
+                                <div class="border-top border-secondary pt-3 mb-3">
+                                    <h5 class="fw-bold text-info"><i class="bi bi-pencil-square me-2"></i>Manual Fields / Override (Optional)</h5>
+                                    <p class="text-secondary small">Filling these will pre-populate fields. If left blank, details will be extracted directly from receipt text.</p>
+                                </div>
+
+                                <div class="row g-3 mb-4">
+                                    <div class="col-md-6">
+                                        <label for="manual-merchant" class="form-label">Merchant Name</label>
+                                        <input type="text" id="manual-merchant" class="form-control" placeholder="e.g. Hilton Hotel">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="manual-date" class="form-label">Transaction Date</label>
+                                        <input type="date" id="manual-date" class="form-control">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="manual-amount" class="form-label">Total Amount ($)</label>
+                                        <input type="number" step="0.01" id="manual-amount" class="form-control" placeholder="0.00">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="manual-category" class="form-label">Expense Category</label>
+                                        <select id="manual-category" class="form-select">
+                                            <option value="">-- Let Agent Classify --</option>
+                                            <option value="Food">Food / Meals</option>
+                                            <option value="Hotel">Hotel / Lodging</option>
+                                            <option value="Travel">Travel / Flights</option>
+                                            <option value="Entertainment">Client Entertainment</option>
+                                            <option value="Software">Software Subscriptions</option>
+                                            <option value="Other">Other / Miscellaneous</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label for="manual-desc" class="form-label">Business Description</label>
+                                        <textarea id="manual-desc" rows="3" class="form-control" placeholder="State business rationale for reimbursement..."></textarea>
+                                    </div>
+                                </div>
+
+                                <div id="upload-progress" class="d-none mb-3 text-center">
+                                    <div class="spinner-border text-info mb-2" role="status"></div>
+                                    <div class="text-secondary small fw-bold">Executing Multi-Agent Compliance Pipeline (MCP)...</div>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary-custom w-100">Submit and Execute AI Audit</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C. AUDITOR VIEW / AUDIT QUEUE -->
+            <div id="audit-view" class="view-content d-none">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">System Expense Audit Queue</h1>
+                        <p class="page-subtitle">Verify Agent Recommendations, Policy Breaches, and fraud indicators.</p>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-4">
+                    <div class="table-responsive">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Merchant / Date</th>
+                                    <th>Submitter</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Risk Score</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="audit-claims-tbody">
+                                <!-- Populated dynamically by app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- D. ADMIN CONTROL VIEW -->
+            <div id="admin-view" class="view-content d-none">
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Enterprise Security & Compliance Controls</h1>
+                        <p class="page-subtitle">Configure Policy Limit thresholds, manage users role assignment, and monitor live audit logs.</p>
+                    </div>
+                </div>
+
+                <!-- Tabs -->
+                <ul class="nav nav-tabs border-secondary mb-4" id="adminTab" role="tablist">
+                    <li class="nav-item">
+                        <button class="nav-link text-secondary active" id="policies-tab" data-bs-toggle="tab" data-bs-target="#policies-pane" type="button">Policy Rules</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link text-secondary" id="users-tab" data-bs-toggle="tab" data-bs-target="#users-pane" type="button">User Management</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link text-secondary" id="logs-tab" data-bs-toggle="tab" data-bs-target="#logs-pane" type="button">Live Audit Logs</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="adminTabContent">
+                    <!-- Policies Panel -->
+                    <div class="tab-pane fade show active" id="policies-pane" role="tabpanel">
+                        <div class="glass-panel p-4">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h5 class="fw-bold mb-0">Active Corporate Policy Threshold Limits</h5>
+                                <button id="btn-add-policy" class="btn btn-sm btn-primary-custom"><i class="bi bi-plus-circle me-1"></i>Create Limit Rule</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="custom-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Category</th>
+                                            <th>Limit Amount</th>
+                                            <th>Rule Type</th>
+                                            <th>Description</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-policies-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Users Panel -->
+                    <div class="tab-pane fade" id="users-pane" role="tabpanel">
+                        <div class="glass-panel p-4">
+                            <h5 class="fw-bold mb-3">Manage Users Roles Assignment (RBAC)</h5>
+                            <div class="table-responsive">
+                                <table class="custom-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Username</th>
+                                            <th>Email</th>
+                                            <th>Authorized Role</th>
+                                            <th>Created At</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-users-tbody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Audit Logs Panel -->
+                    <div class="tab-pane fade" id="logs-pane" role="tabpanel">
+                        <div class="glass-panel p-4">
+                            <h5 class="fw-bold mb-3"><i class="bi bi-terminal-fill me-2"></i>Live System Operations Audit Trail</h5>
+                            <div id="audit-logs-container" class="audit-logs-panel glass-card">
+                                <!-- Populated dynamically by app.js -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </section>
+
+    <!-- DETAILED AUDIT REVIEW MODAL -->
+    <div class="modal fade" id="auditDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content glass-panel border-secondary text-white" style="background: rgba(19, 26, 38, 0.95);">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title fw-bold text-info"><i class="bi bi-shield-shaded me-2"></i>Audit Log Claim Details (#<span id="detail-id">0</span>)</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- General Details Row -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-4">
+                            <div class="glass-card h-100">
+                                <h6 class="text-secondary uppercase small fw-bold mb-3">Expense Metadata</h6>
+                                <table class="table table-sm table-borderless text-white mb-0" style="font-size: 13px;">
+                                    <tr><td class="text-secondary w-40">Merchant:</td><td id="detail-merchant" class="fw-bold">N/A</td></tr>
+                                    <tr><td class="text-secondary">Category:</td><td id="detail-category">N/A</td></tr>
+                                    <tr><td class="text-secondary">Claim Amount:</td><td id="detail-amount" class="fw-bold text-info">N/A</td></tr>
+                                    <tr><td class="text-secondary">Extracted Tax:</td><td id="detail-tax">N/A</td></tr>
+                                    <tr><td class="text-secondary">Date:</td><td id="detail-date">N/A</td></tr>
+                                    <tr><td class="text-secondary">Submitter:</td><td id="detail-submitter" style="font-size: 11px;">N/A</td></tr>
+                                    <tr><td class="text-secondary">Description:</td><td id="detail-desc" class="text-secondary">N/A</td></tr>
+                                    <tr><td class="text-secondary">Audit Status:</td><td><span id="detail-status-badge" class="status-badge pending">Pending</span></td></tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="col-md-5">
+                            <div class="glass-card h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <h6 class="text-secondary uppercase small fw-bold mb-0">Consolidated Claim Risk Score</h6>
+                                </div>
+                                <div class="progress mb-3" style="height: 24px; background: rgba(255, 255, 255, 0.05); border-radius: 6px;">
+                                    <div id="detail-risk-bar" class="progress-bar" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-6">
+                                        <h6 class="small fw-bold text-warning mb-2"><i class="bi bi-file-earmark-ruled me-1"></i>Policy Violations</h6>
+                                        <ul id="detail-violations-list" class="list-group p-0" style="font-size: 12px;"></ul>
+                                    </div>
+                                    <div class="col-6">
+                                        <h6 class="small fw-bold text-danger mb-2"><i class="bi bi-copy me-1"></i>Duplicate Detection</h6>
+                                        <ul id="detail-duplicates-list" class="list-group p-0" style="font-size: 12px;"></ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-3">
+                            <div class="glass-card h-100">
+                                <h6 class="text-secondary uppercase small fw-bold mb-2">Masked Extracted Receipt OCR</h6>
+                                <pre id="detail-ocr-masked" class="text-secondary p-2 bg-dark rounded border border-secondary" style="font-size: 10px; max-height: 150px; overflow-y: auto; white-space: pre-wrap; font-family: monospace;"></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Agent Findings Sequence -->
+                    <div class="glass-card p-4">
+                        <h6 class="text-secondary uppercase small fw-bold mb-3"><i class="bi bi-cpu-fill me-2"></i>Multi-Agent Chain Reasoning Analysis</h6>
+                        <div id="detail-agent-timeline">
+                            <!-- Populated dynamically by app.js -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Auditor Actions panel -->
+                <div class="modal-footer border-secondary justify-content-between">
+                    <div class="text-secondary small">Actions logged to compliance ledger.</div>
+                    <div id="detail-action-panel" class="d-flex gap-2">
+                        <button id="btn-review" class="btn btn-secondary-custom text-warning"><i class="bi bi-flag-fill me-1"></i>Request Review</button>
+                        <button id="btn-reject" class="btn btn-danger border-0 text-white"><i class="bi bi-x-circle-fill me-1"></i>Reject Claim</button>
+                        <button id="btn-approve" class="btn btn-success border-0 text-white"><i class="bi bi-check-circle-fill me-1"></i>Approve Reimbursement</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- POLICY EDIT/ADD MODAL -->
+    <div class="modal fade" id="policyModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content glass-panel border-secondary text-white" style="background: rgba(19, 26, 38, 0.95);">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title fw-bold text-info"><i class="bi bi-file-ruled-fill me-2"></i>Corporate Policy Rule</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="policy-form">
+                        <input type="hidden" id="policy-id">
+                        <div class="mb-3">
+                            <label for="policy-category" class="form-label">Expense Category</label>
+                            <input type="text" id="policy-category" class="form-control" placeholder="e.g. Travel" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="policy-limit" class="form-label">Transaction Limit Amount ($)</label>
+                            <input type="number" step="0.01" id="policy-limit" class="form-control" placeholder="0.00" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="policy-rule-type" class="form-label">Rule Validation Logic</label>
+                            <select id="policy-rule-type" class="form-select">
+                                <option value="max_limit">Max Limit per Claim</option>
+                                <option value="weekend_restriction">Weekend Restriction Warning</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="policy-desc" class="form-label">Description / Internal Guidelines</label>
+                            <textarea id="policy-desc" rows="3" class="form-control" placeholder="e.g. Standard hotel limit rate guidelines..."></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-secondary-custom" data-bs-dismiss="modal">Cancel</button>
+                    <button id="btn-save-policy" type="button" class="btn btn-primary-custom">Save Rule Setting</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- App script -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
