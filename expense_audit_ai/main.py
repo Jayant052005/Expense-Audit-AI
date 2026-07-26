@@ -15,9 +15,10 @@ def start_mcp_server():
     uvicorn.run("mcp_server.server:app", host="127.0.0.1", port=8001, log_level="warning")
 
 def start_backend_app():
-    """Starts the main corporate dashboard FastAPI application on port 5000."""
-    print("[SYSTEM] Starting Enterprise Expense Audit main dashboard at http://127.0.0.1:5000 ...")
-    uvicorn.run("backend.app:app", host="127.0.0.1", port=5000, log_level="info")
+    """Starts the main corporate dashboard FastAPI application on port 5000 (or PORT env var)."""
+    port = int(os.environ.get("PORT", 5000))
+    print(f"[SYSTEM] Starting Enterprise Expense Audit main dashboard on port {port}...")
+    uvicorn.run("backend.app:app", host="0.0.0.0", port=port, log_level="info")
 
 if __name__ == "__main__":
     print("="*70)
