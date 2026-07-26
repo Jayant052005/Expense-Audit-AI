@@ -108,8 +108,6 @@ function fadeInView(el) {
     });
 }
 
-const BASE_URL = window.location.origin;
-
 // Helper: API Request wrapper with Auth headers
 async function apiFetch(endpoint, options = {}) {
     options.headers = options.headers || {};

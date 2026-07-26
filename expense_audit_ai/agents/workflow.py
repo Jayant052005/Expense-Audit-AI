@@ -9,7 +9,7 @@ import logging
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from database.db_manager import get_db_connection
-from agents.agents import (
+from .agents import (
     ReceiptExtractionAgent,
     ExpensePolicyAgent,
     FraudDetectionAgent,
